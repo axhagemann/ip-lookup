@@ -54,7 +54,7 @@ This is a single FastAPI app (`main.py`) serving a static multi-tool site (`stat
 
 The tracking snippet on every page uses *relative* `/count` and `/count.js` so all requests stay first-party — don't replace them with an absolute URL or a `gc.zgo.at` script. When adding a page, add the snippet (with the page's own path in the `<noscript>` pixel) and extend `tests/test_analytics.py`.
 
-**Nginx configs are environment-specific, not interchangeable:** `nginx.conf` is for a bare-metal (non-Docker) deployment; `nginx.docker.conf` is the real one used by `docker-compose.yml` (listens on unprivileged 8080/8443, host network mode); `nginx.init.conf` is a minimal bootstrap-only config used solely to serve ACME challenges before real certs exist. When changing routing/rate-limit rules, `nginx.docker.conf` is almost always the one that matters.
+**Two nginx configs, not interchangeable:** `nginx.docker.conf` is the real one used by `docker-compose.yml` (listens on unprivileged 8080/8443, host network mode) — routing and rate-limit changes go here; `nginx.init.conf` is a minimal bootstrap-only config used solely to serve ACME challenges before real certs exist. Docker is the only supported deployment; there is no bare-metal config.
 
 ## Design constraints (see PRODUCT.md / DESIGN.md for full detail)
 

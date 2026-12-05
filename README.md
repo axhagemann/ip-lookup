@@ -394,7 +394,6 @@ ipinfo/
 ├── docker-compose.yml      # Orchestrates app + nginx + certbot + geoipupdate + goatcounter
 ├── nginx.docker.conf       # Nginx reverse proxy (host network, ports 8080/8443)
 ├── nginx.init.conf         # Minimal HTTP config used only during bootstrap
-├── nginx.conf              # Nginx config for non-Docker deployments
 ├── bootstrap.sh            # First-time setup: iptables + certs + stack start
 ├── .env                    # MaxMind credentials (not in git)
 ├── .env.example            # Credential template
