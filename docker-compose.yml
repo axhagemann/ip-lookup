@@ -88,6 +88,8 @@ services:
 
   certbot:
     image: certbot/certbot
+    # Without this, nothing renews the certificate after a server reboot.
+    restart: unless-stopped
     volumes:
       - ./certbot/www:/var/www/certbot
       - ./certbot/conf:/etc/letsencrypt

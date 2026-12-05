@@ -123,3 +123,9 @@ def test_nginx_reloads_to_pick_up_renewed_certificates():
     assert "nginx -s reload" in script
     # The image's entrypoint must still be what starts nginx, as PID 1.
     assert "exec /docker-entrypoint.sh nginx -g 'daemon off;'" in script
+
+
+def test_every_long_running_service_comes_back_after_a_reboot():
+    services = load_yaml(ROOT / "docker-compose.yml")["services"]
+    for name, service in services.items():
+        assert service.get("restart") == "unless-stopped", name
