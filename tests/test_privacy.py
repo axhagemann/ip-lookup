@@ -69,3 +69,15 @@ def test_entered_path_never_reaches_the_checked_site(monkeypatch):
     result = asyncio.run(upcheck._run_check(raw, httpx.MockTransport(handler)))
     assert result["status"] == "up"
     assert seen and all(marker not in url for url in seen)
+
+
+def test_www_only_redirects_to_the_apex():
+    block = _https_block("www.alexander-hagemann.de")
+    assert "return 301 https://alexander-hagemann.de$request_uri;" in block
+    assert "proxy_pass" not in block and "location" not in block
+
+
+def test_www_is_on_the_certificate_and_the_http_listener():
+    bootstrap = (ROOT / "bootstrap.sh").read_text(encoding="utf-8")
+    assert '-d "www.$DOMAIN"' in bootstrap
+    assert "server_name alexander-hagemann.de www.alexander-hagemann.de;" in CONF

@@ -33,6 +33,7 @@ docker run --rm \
   -v "$(pwd)/certbot/www:/var/www/certbot" \
   certbot/certbot certonly --webroot -w /var/www/certbot \
   -d "$DOMAIN" \
+  -d "www.$DOMAIN" \
   -d "ip4.$DOMAIN" \
   -d "ip6.$DOMAIN" \
   -d "stats.$DOMAIN" \
