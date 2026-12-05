@@ -113,3 +113,13 @@ def test_documented_deploys_never_fall_back_to_building(heading):
     # requested image. `&&` stops on a failed pull; `--no-build` turns a missing
     # image into an error instead of a silent local build.
     assert "docker compose pull app && docker compose up -d --no-build" in readme_section(heading)
+
+
+def test_nginx_reloads_to_pick_up_renewed_certificates():
+    # certbot renews into the shared volume but can't signal nginx, which only
+    # reads certificates at startup or reload.
+    nginx = load_yaml(ROOT / "docker-compose.yml")["services"]["nginx"]
+    script = nginx["command"][-1]
+    assert "nginx -s reload" in script
+    # The image's entrypoint must still be what starts nginx, as PID 1.
+    assert "exec /docker-entrypoint.sh nginx -g 'daemon off;'" in script
